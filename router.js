@@ -6,10 +6,9 @@
 // a failed build now rejects complete(), so it is caught and made loud.
 import Kiss from 'kiss-ssg'
 
-// GitHub Pages serves docs/ under the custom domain in src/assets/CNAME.
-// The CNAME lives under assets because cleanBuild (the default) empties docs/
-// in the constructor, and the asset copy is what puts it back on every build.
-const siteUrl = 'https://courtenay.probert.me.uk'
+// GitHub Pages serves docs/ from master at the default github.io address;
+// there is no custom domain (no CNAME), so the sitemap uses that address.
+const siteUrl = 'https://cprobert.github.io'
 
 const kiss = new Kiss({
   siteUrl,

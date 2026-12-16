@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/cprobert/cprobert.github.io#readme",
   "devDependencies": {
-    "kiss-ssg": "^2.5.0"
+    "kiss-ssg": "^2.22.2"
   },
   "type": "module"
 }
