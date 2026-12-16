@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node router.js",
+    "dev": "kiss-ssg dev router.js",
     "check": "kiss-ssg check router.js",
     "aikb": "kiss-ssg aikb router.js"
   },

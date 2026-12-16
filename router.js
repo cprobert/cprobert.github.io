@@ -1,5 +1,6 @@
 // The site's router (kiss-ssg 2.x build-script convention, tier 0: one file).
-// Build:  node router.js        Check without publishing:  npm run check
+// Build:  npm run build    Preview with live reload:  npm run dev
+// Check without publishing:  npm run check
 //
 // Migrated from the kiss-ssg 0.9.1 gen.js. Everything the old script did is
 // still here — scan src/pages, write docs/ — plus what v2 needs to be honest:
@@ -10,10 +11,14 @@ import Kiss from 'kiss-ssg'
 // there is no custom domain (no CNAME), so the sitemap uses that address.
 const siteUrl = 'https://cprobert.github.io'
 
+// `npm run dev` builds into .kiss-dev (git-ignored), never docs/, so a dev
+// build with its live-reload script can't be committed and deployed.
+const dev = Kiss.mode === 'dev'
+
 const kiss = new Kiss({
   siteUrl,
   folders: {
-    build: './docs',
+    build: dev ? './.kiss-dev' : './docs',
   },
 })
 
